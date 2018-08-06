@@ -1,5 +1,8 @@
 ### Overview of Services Used for MicroServices
 
+***
+
+
 **CodePipeline**: AWS CodePipeline is a continuous integration and continuous delivery service for fast and reliable application and infrastructure updates. 
 * We chose to use Codepipeline because it integrates well into other AWS services seamlessly. CodePipeline enables us to quickly and effectively update our infrastructure automatically.  
 
@@ -18,11 +21,10 @@
 **IAM**: IAM enables you to securely control access to AWS services and resources for your users. Using IAM, you can create and manage AWS users and groups and use permissions to allow and deny their permissions to AWS resources.
 * Identity and Access Management (IAM) was utilized to assign roles to certain services so they would have permission to access each other. 
 
-
 **S3**: Amazon S3 has a simple web services interface that you can use to store and retrieve any amount of data, at any time, from anywhere on the web.
 * The CloudFormation Templates that were created would be stored in S3 and would constantly update the templates whenever the project was pushed or updated.
 
 **RDS**:Amazon RDS is a web service that makes it easier to set up, operate, and scale a relational database in the cloud.
 
 **CloudFormation**: AWS CloudFormation provides a common language for you to describe and provision all the infrastructure resources in your cloud environment.
-*CloudFormation can provision infrastructure as code. We created templates that specify the resources and parameters we needed all on one file. If done correctly CloudFormation will attempt to build the infrastructure specified in the templated created. 
+* CloudFormation can provision infrastructure as code. We created templates that specify the resources and parameters we needed all on one file. If done correctly CloudFormation will attempt to build the infrastructure specified in the templated created. 
