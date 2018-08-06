@@ -47,7 +47,7 @@ Specifies the EC2 Instance Type the Template will create. The EC2 Instances vary
 Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
     Type: AWS::EC2::KeyPair::KeyName
 
-* SubnetCidr
+**SubnetCidr**
 Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
     Default: 192.172.1.0/24
 
