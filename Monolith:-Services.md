@@ -18,3 +18,5 @@
 **Virtual Private Cloud**:  lets you provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.
   * With a VPC, the infrastucture has solid layer of security, by using a NAT access to the internet is controlled accordingly. Within the VPC, there exist public subnet with a bastion firewall and a private subnet with the tomcat server running the applications.
 
+**Simple Storage Service**: is object storage built to store and retrieve any amount of data from anywhere – web sites and mobile apps, corporate applications, and data from devices.
+  * S3 stores the templates for the architecture created from CloudFormation. Artifacts created from CodeBuild and any other static or media files are also found in S3
