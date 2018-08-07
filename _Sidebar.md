@@ -2,6 +2,6 @@
 * [Microservice](https://github.com/revaturelabs/sierra/wiki/Microservice)
   * [Services](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Services)
   * [Pricing](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Pricing)
-  * [Sierrafile](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Sierrafile-reference)
+  * [Sierrafile reference](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Sierrafile-reference)
 * [Monolith](https://github.com/revaturelabs/sierra/wiki/Monolith)
   * [Services](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Services)
