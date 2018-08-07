@@ -20,3 +20,6 @@
 
 **Simple Storage Service**: is object storage built to store and retrieve any amount of data from anywhere – web sites and mobile apps, corporate applications, and data from devices.
   * S3 stores the templates for the architecture created from CloudFormation. Artifacts created from CodeBuild and any other static or media files are also found in S3
+
+**Relational Database Service**: makes it easy to set up, operate, and scale a relational database in the cloud. It provides cost-efficient and resizable capacity while automating time-consuming administration tasks such as hardware provisioning, database setup, patching and backups. 
+  * RDS set ups the databases for the applications and provides weekly backups for all the data. 
