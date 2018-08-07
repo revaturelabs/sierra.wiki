@@ -1,4 +1,5 @@
 ### Microservice Architecture
+A Microservice Architecture is a service oriented Architecture comprised of many small services. Services are lightweight to utilize the advantages microservices creates. Microservice Architectures isolate the services so if any services were to go down all other services will be unaffected and ensure no bottleneck situations. Microservice Architectures Configuration Service holds all the configurations that all services must have while the specific services will have configurations for their specific needs. Services are dependent on this Configuration Service.
  
 ### Parameters of the Master Template
 The Master Template of the Microservices Architecture has all the configurations for the sub template it creates.
