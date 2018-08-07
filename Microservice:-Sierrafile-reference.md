@@ -15,14 +15,21 @@ The `default` section is used to specify defaults for all services.
 ### container
 
 * `image`: Required. The Docker image name from Dockerhub. May include tag.
-* `port`: Required. The port that this service serves to.
+* `port`: Required. The port that this service serves to. A given port can only be used by an single service.
 * `count`: Optional. The number of replicas to make for this service. Default is 1.
 * `cpu`: Optional. The amount of vCPU to allocate to each replica for this service.
 * `memory`: Optional. The amount of memory to allocate to each replica for this service.
 
 ### pipeline
 
+* `user`: Required.
+* `repo`: Required.
+* `branch`: Required.
+* `enable`: Optional.
+
 ### environment
+
+This is a list of strings, where each string is a key from the top-level `environment` section. The environment variable must exist in the top-level `environment` section.
 
 ## Example
 
