@@ -30,3 +30,7 @@ After the architecture is build all you have to do is push a change and it will 
 
 * `VpcCidr` - Creates a VPC for the Master Template. Can use the Default VPC.
   * Default: 192.172.0.0/16
+
+
+
+![](https://raw.githubusercontent.com/revaturelabs/sierra/development/docs/MicroServices2.png)
