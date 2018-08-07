@@ -4,13 +4,13 @@ Prices Displayed are Monthly budget for running the template. Prices vary widely
 ***
 
 
-| Cost            | T2 - Small | T2 - Medium | T2 - Large | M4.16xLarge |
+| Cost            | T2 - Small | T2 - Medium | T2 - Large | T2 - XLarge |
 | --------------- | ---------- | ----------- | ---------- | ----------- |
-| 1 EC2 Instance  | $17.21     | $34.34      | $68.30     | $ 2577.05   |
-| 3 EC2 Instances | $50.52     | $102.93     | $203.81    | $ 7730.33   |
-| 5 EC2 Instances | $84.22     | $169.87     | $340.07    | $ 12832.24  |
-| 10 EC2 Instances | $168.77   | $339.72     | $679.32    | $ 25364.08  |
-| 20 EC2 Instances | $337.17   | $679.77     | 1494.87    | $ 50427.76  |
+| 1 EC2 Instance  | $17.21     | $34.34      | $68.30     | $ 136.23    |
+| 3 EC2 Instances | $50.52     | $102.93     | $203.81    | $ 407.95    |
+| 5 EC2 Instances | $84.22     | $169.87     | $340.07    | $ 679.67    |
+| 10 EC2 Instances | $168.77   | $339.72     | $679.32    | $ 1494.87   |
+| 20 EC2 Instances | $337.17   | $679.77     | $1494.87   | $ 2989.33   |
 
 
 ***
