@@ -23,3 +23,6 @@
 
 **Relational Database Service**: makes it easy to set up, operate, and scale a relational database in the cloud. It provides cost-efficient and resizable capacity while automating time-consuming administration tasks such as hardware provisioning, database setup, patching and backups. 
   * RDS set ups the databases for the applications and provides weekly backups for all the data. 
+
+**Identity and Access Management**: enables you to manage access to AWS services and resources securely. Using IAM, you can create and manage AWS users and groups, and use permissions to allow and deny their access to AWS resources. 
+  * Granted permissions to groups with users that had roles with policies to the account running those applications.
