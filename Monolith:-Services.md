@@ -13,7 +13,8 @@
   * From CodePipeline the applications are deployed with Elastic Beanstalk without any additional configurations and scalability is also ensured depending on the application.
 
 **Elastic Compute Cloud**: is a web service that provides secure, resizable compute capacity in the cloud. It is designed to make web-scale cloud computing easier for developers.
-  * The tomcat server on which the java applications is configured on an EC2 instance. The type of the instance depends on the application that uses it.
+  * The Tomcat server on which the java applications is configured on an EC2 instance. The type of the instance depends on the application that uses it.
 
-
+**Virtual Private Cloud**:  lets you provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.
+  * With a VPC, the infrastucture has solid layer of security, by using a NAT access to the internet is controlled accordingly. Within the VPC, there exist public subnet with a bastion firewall and a private subnet with the tomcat server running the applications.
 
