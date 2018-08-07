@@ -4,6 +4,28 @@ The Sierrafile is a JSON-formatted configuration that specifies the setup of the
 
 This file describes the structure of a Sierrafile.
 
+## environment
+
+## default
+
+The `default` section is used to specify defaults for all services.
+
+## services
+
+### container
+
+* `image`: Required. The Docker image name from Dockerhub. May include tag.
+* `port`: Required. The port that this service serves to.
+* `count`: Optional. The number of replicas to make for this service. Default is 1.
+* `cpu`: Optional. The amount of vCPU to allocate to each replica for this service.
+* `memory`: Optional. The amount of memory to allocate to each replica for this service.
+
+### pipeline
+
+### environment
+
+## Example
+
 ```json
 {
   "environment": {
@@ -84,17 +106,3 @@ This file describes the structure of a Sierrafile.
   }
 }
 ```
-
-## environment
-
-## default
-
-The `default` section is used to specify defaults for all services.
-
-## services
-
-### container
-
-### pipeline
-
-### environment
