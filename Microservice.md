@@ -1,8 +1,11 @@
 ### Microservice Architecture
 A Microservice Architecture is a service oriented Architecture comprised of many small services. Services are lightweight to utilize the advantages Microservices creates. Microservice Architectures isolate the services so if any services were to go down all other services will be unaffected and ensure no bottleneck situations. Microservice Architectures Configuration Service holds all the configurations that all services must have while the specific services will have configurations for their specific needs. Services are dependent on this Configuration Service. 
 
-The Microservices Architecture was created from a CloudFormation Master Template, which created Service Templates
-/.Sierra -f config.json -o template.yml
+The Microservices Architecture uses a Python Script that creates a Master Template which creates all the services we need. The Command to run the script to build.
+
+```
+ /.Sierra -f config.json -o template.yml
+```
  
 ### Parameters of the Master Template
 
