@@ -12,7 +12,8 @@
 **Elastic Beanstalk**: AWS Elastic Beanstalk is an easy-to-use service for deploying and scaling web applications and services. You can simply upload your code and Elastic Beanstalk automatically handles the deployment, from capacity provisioning, load balancing, auto-scaling to application health monitoring.
   * From CodePipeline the applications are deployed with Elastic Beanstalk without any additional configurations and scalability is also ensured depending on the application.
 
-
+**Elastic Compute Cloud**: is a web service that provides secure, resizable compute capacity in the cloud. It is designed to make web-scale cloud computing easier for developers.
+  * The tomcat server on which the java applications is configured on an EC2 instance. The type of the instance depends on the application that uses it.
 
 
 
