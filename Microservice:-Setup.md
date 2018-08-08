@@ -2,7 +2,7 @@
 For our microservice solution to work, it is necessary to add a Dockerfile, the plugin dockerfile-maven-plugin and a builspec.yml file for the configuration of our CI/CD pipeline. 
 
 ## Dockerfile and `dockerfile-maven-plugin` (https://github.com/spotify/docker-maven-plugin)
-We use Maven to build our Java projects and convert them into a Docker image and push to a Docker registry. In order to achieve this behavior, the pom.xml file must include the following lines. 
+We use Maven to build our Java projects push to a Docker registry(Docker Hub). In order to achieve this behavior, the pom.xml file must include the dockerfile-maven-plugin, as the example indicates below.
 
 ``` 
      <plugins>
@@ -37,7 +37,7 @@ We use Maven to build our Java projects and convert them into a Docker image and
 			<configuration>
 			  <tag>${project.version}</tag>
 			</configuration>
-		   </execution>
+		  </execution>
 		 </executions>
 		 <configuration>
                    <repository>revaturesierra/${project.artifactId}</repository>
@@ -49,6 +49,7 @@ We use Maven to build our Java projects and convert them into a Docker image and
         ...			
     </plugins>
 ```
+
 
 
 ## `buildspec.yml` (CodeBuild)
