@@ -1,7 +1,9 @@
 # Setup and Requirements
+
 For our microservice solution to work, it is necessary to add a Dockerfile, the plugin dockerfile-maven-plugin and a builspec.yml file for the configuration of our CI/CD pipeline. 
 
 ## Dockerfile and `dockerfile-maven-plugin` 
+
 It is necessary to edit a Dockerfile to specify our Docker image configuration; we include a base image,the artifact created, and an entry point (command to run our microservice). Below is an example of a Dockerfile for our Java application. Dockerfile documentation can be found at https://docs.docker.com/engine/reference/builder
 ```
 FROM openjdk:8-jre
@@ -69,6 +71,13 @@ mvn deploy -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
 
 ## `buildspec.yml` (CodeBuild)
 
+The Buildspec.yml file is the configuration used by CodeBuild, it contains multiple phases, and we used the install and post-build phases to achieve our goal. We used a Docker base run-time environment to make it easier to run docker commands without installing the software for it; depending on the project source code we install the necessary software to package the artifact, in this case, we install OpenJDK and Maven. During the install phase is important to add necessary software that requires specific download instructions such as ojdbc in this example.
+
+An important feature of CodeBuild is that we can use Parameter Store to store our sensitive information, in this case we use it to store our Docker credentials. 
+
+The artifacts section of the document indicates what is passed to the next step in the pipeline. For this project, we pass an image definition json file that indicates what Docker image we need to pull from the registry and what container to pull it to.
+
+For an example of a buildspec.yml file for Docker visit https://docs.aws.amazon.com/codebuild/latest/userguide/sample-docker.html  
 
 ```
 version: 0.2
