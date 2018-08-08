@@ -1,5 +1,7 @@
 * [Home](https://github.com/revaturelabs/sierra/wiki/Home)
 * [Microservice](https://github.com/revaturelabs/sierra/wiki/Microservice)
+  * [Setup](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Setup)
+  * [Usage](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Usage)
   * [Services](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Services)
   * [Pricing](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Pricing)
   * [Sierrafile reference](https://github.com/revaturelabs/sierra/wiki/Microservice%3A-Sierrafile-reference)
