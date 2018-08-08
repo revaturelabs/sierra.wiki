@@ -6,7 +6,7 @@ We use Maven to build our Java projects and convert them into a Docker image and
 
 ''' 
      <plugins>
-     ...   
+          ...   
           <plugin>
 		<groupId>com.spotify</groupId>
 		<artifactId>dockerfile-maven-plugin</artifactId>
@@ -46,8 +46,7 @@ We use Maven to build our Java projects and convert them into a Docker image and
 			</buildArgs>
 		 </configuration>
 	</plugin>
-                
-     ...			
+        ...			
     </plugins>
 '''
 
