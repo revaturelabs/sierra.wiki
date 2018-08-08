@@ -14,7 +14,56 @@ ARG JAR_FILE
 ADD target/${JAR_FILE} /service.jar
 ```
 
-We use Maven to build our Java projects push to a Docker registry(Docker Hub). In order to achieve this behavior, the pom.xml file must include the dockerfile-maven-plugin(https://github.com/spotify/docker-maven-plugin), as the example indicates below.
+We use Maven to build our Java projects and push to a Docker registry(Docker Hub). In order to achieve this behavior, the pom.xml file must include the dockerfile-maven-plugin(https://github.com/spotify/docker-maven-plugin). 
+
+You can copy and paste the following exectuions to automatically tag your Docker images. 
+```xml
+            <executions>
+		  <execution>
+		    <id>default</id>
+		    <goals>
+		      <goal>build</goal>
+		    </goals>
+		  </execution>
+		  <execution>
+		    <id>tag-latest</id>
+		    <goals>
+		      <goal>tag</goal>
+		      <goal>push</goal>
+		    </goals>
+		    <configuration>
+		      <tag>latest</tag>
+		    </configuration>
+		  </execution>
+		  <execution>
+		    <id>tag-version</id>
+			<goals>
+			  <goal>tag</goal>
+			  <goal>push</goal>
+			</goals>
+			<configuration>
+			  <tag>${project.version}</tag>
+			</configuration>
+		  </execution>
+	 </executions>
+```
+The configuration section specifies the Docker image repository and the jar file used to build this image. 
+```xml
+                <configuration>
+                   <repository>revaturesierra/${project.artifactId}</repository>
+			<buildArgs>
+			  <JAR_FILE>${project.build.finalName}.jar</JAR_FILE>
+			</buildArgs>
+		 </configuration>
+
+```
+In order to push to a Docker registry, we need to perform the authentication. We could do this by adding an additional section under <configuration>, however this is not secure since this file will most likely reside in an online repo. Instead, we authenticate by running our Maven command with the following options. 
+
+```
+mvn deploy -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
+```
+
+Here is the complete plugin definition we used for our projects.
 
 ```xml
      <plugins>
@@ -61,19 +110,16 @@ We use Maven to build our Java projects push to a Docker registry(Docker Hub). I
         ...			
     </plugins>
 ```
-In order to push to a Docker registry, we need to perform the authentication by running our Maven command with the following options. (buildspec.yml specification and example is provided in the following section)
 
-```
-mvn deploy -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
-```
 
 
 
 ## `buildspec.yml` (CodeBuild)
 
-The Buildspec.yml file is the configuration used by CodeBuild, it contains multiple phases, and we used the install and post-build phases to achieve our goal.
+The Buildspec.yml file is the configuration used by CodeBuild. We decided to make this configuration flexible and leave this to the developer to define since different project might require different configurations and installation steps for them to build.
 
 An important feature of CodeBuild is that we can use Parameter Store to store our sensitive information, in this case we use it to store our Docker credentials. 
+
 ```yml
 env:
   parameter-store:
@@ -100,7 +146,7 @@ phases:
 ```
 Our post-build phases performs the mvn deploy command witht the necceary options as mentioned at the end of the dockerfile-maven-plugin section. We also create the image definition file that is used as the artifact to pass into the deployment stage of CodePipeline.
 
-```
+```yml
 phases: 
 ...
      post_build:
@@ -114,7 +160,7 @@ phases:
 
 The artifacts section of the document indicates what is passed to the next step in the pipeline. For this project, we pass an image definition json file that indicates what Docker image we need to pull from the registry and what container to pull it to.
 
-```
+```yml
 artifacts:
   files: image.json
 ```
@@ -123,7 +169,7 @@ For an example of a buildspec.yml file for Docker visit https://docs.aws.amazon.
 
 Here is the buildspec.yml that we have used.  
 
-```
+```yml
 version: 0.2
   
 env:
