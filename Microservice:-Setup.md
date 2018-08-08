@@ -16,7 +16,7 @@ ADD target/${JAR_FILE} /service.jar
 
 We use Maven to build our Java projects push to a Docker registry(Docker Hub). In order to achieve this behavior, the pom.xml file must include the dockerfile-maven-plugin(https://github.com/spotify/docker-maven-plugin), as the example indicates below.
 
-``` 
+```xml
      <plugins>
           ...   
           <plugin>
