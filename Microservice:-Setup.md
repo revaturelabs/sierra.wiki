@@ -5,7 +5,7 @@ For our microservice solution to work, it is necessary to add a Dockerfile, the 
 ## Dockerfile and `dockerfile-maven-plugin` 
 
 It is necessary to edit a Dockerfile to specify our Docker image configuration; we include a base image,the artifact created, and an entry point (command to run our microservice). Below is an example of a Dockerfile for our Java application. Dockerfile documentation can be found at https://docs.docker.com/engine/reference/builder
-```docker
+```
 FROM openjdk:8-jre
   
 ENTRYPOINT ["/usr/bin/java", "-jar", "/service.jar"]
@@ -74,7 +74,7 @@ mvn deploy -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
 The Buildspec.yml file is the configuration used by CodeBuild, it contains multiple phases, and we used the install and post-build phases to achieve our goal.
 
 An important feature of CodeBuild is that we can use Parameter Store to store our sensitive information, in this case we use it to store our Docker credentials. 
-```
+```yml
 env:
   parameter-store:
     PASSWORD: dockerPassword
@@ -83,7 +83,7 @@ env:
 
 We used a Docker base run-time environment to make it easier to run docker commands without installing the software for it; depending on the project source code we install the necessary software to package the artifact, in this case, we install OpenJDK and Maven. During the install phase is important to add necessary software that requires specific download instructions such as ojdbc in this example.
 
-```
+```yaml
 phases:
   install:
     commands:
