@@ -50,7 +50,7 @@ Amazon S3 has a simple web services interface that you can use to store and retr
 
 * The CloudFormation Templates that were created would be stored in S3 and would constantly update the templates whenever the project was pushed or updated.
 
-## Relation Database Service (RDS)
+## Relational Database Service (RDS)
 
 > While not explicitly part of the generated template, it is possible to use RDS with Sierra for Microservices
 
