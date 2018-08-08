@@ -5,7 +5,7 @@ For our microservice solution to work, it is necessary to add a Dockerfile, the 
 ## Dockerfile and `dockerfile-maven-plugin` 
 
 It is necessary to edit a Dockerfile to specify our Docker image configuration; we include a base image,the artifact created, and an entry point (command to run our microservice). Below is an example of a Dockerfile for our Java application. Dockerfile documentation can be found at https://docs.docker.com/engine/reference/builder
-```
+```docker
 FROM openjdk:8-jre
   
 ENTRYPOINT ["/usr/bin/java", "-jar", "/service.jar"]
