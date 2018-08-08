@@ -34,3 +34,31 @@ $ pipenv run python -m sierra --file Sierrafile --out template.yml
 
 In order to use the generated template, you will need permissions to use CloudFormation on an AWS account.
 
+### Template parameters
+
+#### Network Configuration
+
+* `VpcCidr` - Creates a VPC for the Master Template. Can use the Default VPC.
+  * Default: 192.172.0.0/16
+
+* `SubnetCidr1` - Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
+  * Default: 192.172.1.0/24
+
+* `SubnetCidr2` - Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
+  * Default: 192.172.2.0/24
+
+#### ECS Configuration
+
+* `Cluster Size` - Specifies how many clusters the template should implement.
+
+* `Instance Type` - Specifies the EC2 Instance Type the Template will create. The EC2 Instances vary in propose power, and prices. 
+
+* `KeyName` - Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
+
+#### Environment Variables
+
+The user is able to specify and implement their own Environment Variables into the template.
+
+#### Other parameters
+
+* `Github Token` - 
