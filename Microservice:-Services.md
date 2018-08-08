@@ -1,7 +1,6 @@
-### Overview of Services Used for Microservices
+# Overview of Services Used for Microservices
 
-***
-
+![A diagram of sample infrastructure created by Sierra for Microservices](https://raw.githubusercontent.com/revaturelabs/sierra/development/docs/MicroServices2.png)
 
 **CodePipeline**: AWS CodePipeline is a continuous integration and continuous delivery service for fast and reliable application and infrastructure updates. 
 * We chose to use Codepipeline because it integrates well into other AWS services seamlessly. CodePipeline enables us to quickly and effectively update our infrastructure automatically.  
