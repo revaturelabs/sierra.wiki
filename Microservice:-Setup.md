@@ -5,7 +5,8 @@ For our microservice solution to work, it is necessary to add a Dockerfile, the 
 ## Dockerfile and `dockerfile-maven-plugin` 
 
 It is necessary to edit a Dockerfile to specify our Docker image configuration; we include a base image,the artifact created, and an entry point (command to run our microservice). Below is an example of a Dockerfile for our Java application. Dockerfile documentation can be found at https://docs.docker.com/engine/reference/builder
-```
+
+```dockerfile
 FROM openjdk:8-jre
   
 ENTRYPOINT ["/usr/bin/java", "-jar", "/service.jar"]
@@ -18,97 +19,97 @@ We use Maven to build our Java projects and push to a Docker registry(Docker Hub
 
 You can copy and paste the following exectuions to automatically tag your Docker images. 
 ```xml
-            <executions>
-		  <execution>
-		    <id>default</id>
-		    <goals>
-		      <goal>build</goal>
-		    </goals>
-		  </execution>
-		  <execution>
-		    <id>tag-latest</id>
-		    <goals>
-		      <goal>tag</goal>
-		      <goal>push</goal>
-		    </goals>
-		    <configuration>
-		      <tag>latest</tag>
-		    </configuration>
-		  </execution>
-		  <execution>
-		    <id>tag-version</id>
-			<goals>
-			  <goal>tag</goal>
-			  <goal>push</goal>
-			</goals>
-			<configuration>
-			  <tag>${project.version}</tag>
-			</configuration>
-		  </execution>
-	 </executions>
+<executions>
+  <execution>
+    <id>default</id>
+    <goals>
+      <goal>build</goal>
+    </goals>
+  </execution>
+  <execution>
+    <id>tag-latest</id>
+    <goals>
+      <goal>tag</goal>
+      <goal>push</goal>
+    </goals>
+    <configuration>
+      <tag>latest</tag>
+    </configuration>
+  </execution>
+  <execution>
+    <id>tag-version</id>
+    <goals>
+      <goal>tag</goal>
+      <goal>push</goal>
+    </goals>
+    <configuration>
+      <tag>${project.version}</tag>
+    </configuration>
+  </execution>
+</executions>
 ```
 The configuration section specifies the Docker image repository and the jar file used to build this image. 
 ```xml
-                <configuration>
-                   <repository>revaturesierra/${project.artifactId}</repository>
-			<buildArgs>
-			  <JAR_FILE>${project.build.finalName}.jar</JAR_FILE>
-			</buildArgs>
-		 </configuration>
+<configuration>
+  <repository>revaturesierra/${project.artifactId}</repository>
+  <buildArgs>
+    <JAR_FILE>${project.build.finalName}.jar</JAR_FILE>
+  </buildArgs>
+</configuration>
 
 ```
 In order to push to a Docker registry, we need to perform the authentication. We could do this by adding an additional section under <configuration>, however this is not secure since this file will most likely reside in an online repo. Instead, we authenticate by running our Maven command with the following options. 
 
-```
+```bash
 mvn deploy -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
 ```
 
 Here is the complete plugin definition we used for our projects.
 
 ```xml
-     <plugins>
-          ...   
-          <plugin>
-		<groupId>com.spotify</groupId>
-		<artifactId>dockerfile-maven-plugin</artifactId>
-		<version>1.4.3</version>
-		<executions>
-		  <execution>
-		    <id>default</id>
-		    <goals>
-		      <goal>build</goal>
-		    </goals>
-		  </execution>
-		  <execution>
-		    <id>tag-latest</id>
-		    <goals>
-		      <goal>tag</goal>
-		      <goal>push</goal>
-		    </goals>
-		    <configuration>
-		      <tag>latest</tag>
-		    </configuration>
-		  </execution>
-		  <execution>
-		    <id>tag-version</id>
-			<goals>
-			  <goal>tag</goal>
-			  <goal>push</goal>
-			</goals>
-			<configuration>
-			  <tag>${project.version}</tag>
-			</configuration>
-		  </execution>
-		 </executions>
-		 <configuration>
-                   <repository>revaturesierra/${project.artifactId}</repository>
-			<buildArgs>
-			  <JAR_FILE>${project.build.finalName}.jar</JAR_FILE>
-			</buildArgs>
-		 </configuration>
-	</plugin>
-        ...			
-    </plugins>
+<plugins>
+  ...   
+  <plugin>
+    <groupId>com.spotify</groupId>
+    <artifactId>dockerfile-maven-plugin</artifactId>
+    <version>1.4.3</version>
+    <executions>
+      <execution>
+        <id>default</id>
+        <goals>
+          <goal>build</goal>
+        </goals>
+      </execution>
+      <execution>
+        <id>tag-latest</id>
+        <goals>
+          <goal>tag</goal>
+          <goal>push</goal>
+        </goals>
+        <configuration>
+          <tag>latest</tag>
+        </configuration>
+      </execution>
+      <execution>
+        <id>tag-version</id>
+        <goals>
+          <goal>tag</goal>
+          <goal>push</goal>
+        </goals>
+        <configuration>
+          <tag>${project.version}</tag>
+        </configuration>
+      </execution>
+    </executions>
+    <configuration>
+      <repository>revaturesierra/${project.artifactId}</repository>
+      <buildArgs>
+        <JAR_FILE>${project.build.finalName}.jar</JAR_FILE>
+      </buildArgs>
+    </configuration>
+  </plugin>
+  ...			
+</plugins>
 ```
 
 
@@ -148,14 +149,13 @@ Our post-build phases performs the mvn deploy command witht the necceary options
 
 ```yml
 phases: 
-...
-     post_build:
+  ...
+  post_build:
     commands:
       - echo Build completed on `date`
       - echo Pushing the Docker image...
       - mvn deploy -Dmaven.test.skip=true -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
       - echo '[{"name":"CaliberTrainingService","imageUri":"revaturesierra/caliber-trainning-service"}]' > image.json
-
 ```
 
 The artifacts section of the document indicates what is passed to the next step in the pipeline. For this project, we pass an image definition json file that indicates what Docker image we need to pull from the registry and what container to pull it to.
