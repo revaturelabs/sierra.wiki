@@ -4,7 +4,8 @@ For our microservice solution to work, it is necessary to add a Dockerfile, the 
 ## Dockerfile and `dockerfile-maven-plugin` (https://github.com/spotify/docker-maven-plugin)
 We use Maven to build our Java projects and convert them into a Docker image and push to a Docker registry. In order to achieve this behavior, the pom.xml file must include the following lines. 
 
-''' <plugins>
+''' 
+     <plugins>
      ...   
           <plugin>
 		<groupId>com.spotify</groupId>
