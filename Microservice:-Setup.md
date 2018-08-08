@@ -117,15 +117,15 @@ Here is the complete plugin definition we used for our projects.
 
 ## `buildspec.yml` (CodeBuild)
 
-The Buildspec.yml file is the configuration used by CodeBuild. We decided to make this configuration flexible and leave this to the developer to define since different project might require different configurations and installation steps for them to build.
+The `buildspec.yml` file is the configuration used by CodeBuild. We decided to make this configuration flexible and leave this to the developer to define since different project might require different configurations and installation steps for them to build.
 
-An important feature of CodeBuild is that we can use Parameter Store to store our sensitive information, in this case we use it to store our Docker credentials. 
+An important feature of CodeBuild is that we can use Systems Manager Parameter Store to store our sensitive information, in this case we use it to store our Docker credentials. 
 
 ```yml
 env:
   parameter-store:
-    PASSWORD: dockerPassword
     USERNAME: dockerUser
+    PASSWORD: dockerPassword
 ```
 
 We used a Docker base run-time environment to make it easier to run docker commands without installing the software for it; depending on the project source code we install the necessary software to package the artifact, in this case, we install OpenJDK and Maven. During the install phase is important to add necessary software that requires specific download instructions such as ojdbc in this example.
@@ -174,8 +174,8 @@ version: 0.2
   
 env:
   parameter-store:
-    PASSWORD: dockerPassword
     USERNAME: dockerUser
+    PASSWORD: dockerPassword
 phases:
   install:
     commands:
@@ -194,7 +194,7 @@ phases:
       - echo Build completed on `date`
       - echo Pushing the Docker image...
       - mvn deploy -Dmaven.test.skip=true -Ddockerfile.username=$USERNAME  -Ddockerfile.password=$PASSWORD
-      - echo '[{"name":"CaliberTrainingService","imageUri":"revaturesierra/caliber-trainning-service"}]' > image.json
+      - echo '[{"name":"CaliberTrainingService","imageUri":"revaturesierra/caliber-training-service"}]' > image.json
 artifacts:
   files: image.json
 ```
