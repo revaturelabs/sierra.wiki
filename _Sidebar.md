@@ -8,4 +8,5 @@
 * [Monolith](https://github.com/revaturelabs/sierra/wiki/Monolith)
   * [Services](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Services)
   * [Pricing](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Pricing)
+  * [Usage](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Usage)
   * [References](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-References)
