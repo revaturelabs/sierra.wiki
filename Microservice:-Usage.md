@@ -6,7 +6,7 @@ To run Sierra for Microservices, you should first create a Sierrafile that descr
 
 ```bash
 # For Windows
-$ ./sierra.exe --file Sierrafile --out template.yml
+$ .\sierra.exe --file Sierrafile --out template.yml
 
 # For Linux
 $ ./sierra --file Sierrafile --out template.yml
@@ -43,9 +43,9 @@ In order to use the generated template, you will need permissions to use CloudFo
 
 Assuming your parameters are valid, the stack should now be launching.
 
-### Template parameters
+## Template parameters
 
-#### Network Configuration
+### Network Configuration
 
 * `VpcCidr` - Creates a VPC for the Master Template. Can use the Default VPC.
   * Default: 192.172.0.0/16
@@ -56,7 +56,7 @@ Assuming your parameters are valid, the stack should now be launching.
 * `SubnetCidr2` - Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
   * Default: 192.172.2.0/24
 
-#### ECS Configuration
+### ECS Configuration
 
 * `Cluster Size` - Specifies how many clusters the template should implement.
 
@@ -64,10 +64,10 @@ Assuming your parameters are valid, the stack should now be launching.
 
 * `KeyName` - Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
 
-#### Environment Variables
+### Environment Variables
 
 The user is able to specify and implement their own Environment Variables into the template.
 
-#### Other parameters
+### Other parameters
 
 * `Github Token` - 
