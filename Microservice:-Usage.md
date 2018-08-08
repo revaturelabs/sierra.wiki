@@ -14,7 +14,7 @@ $ ./sierra --file Sierrafile --out template.yml
 If you do not trust pre-compiled executable files, you can run the code directly if you have Python installed.
 
 ```bash
-# Or download a zip
+# Clone the repo (or download the zip)
 $ git clone https://github.com/revaturelabs/sierra.git
 
 # Move into the Sierra for Microservices folder
@@ -47,22 +47,16 @@ Assuming your parameters are valid, the stack should now be launching.
 
 ### Network Configuration
 
-* `VpcCidr` - Creates a VPC for the Master Template. Can use the Default VPC.
-  * Default: 192.172.0.0/16
-
-* `SubnetCidr1` - Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
-  * Default: 192.172.1.0/24
-
-* `SubnetCidr2` - Creates a VPC Subnet for the Master Template. Can use the Default Subnet.
-  * Default: 192.172.2.0/24
+* `VpcCidr`: Creates a VPC for the Master Template. Can use the Default VPC. Default is `192.172.0.0/16`.
+* `SubnetCidr1`: Creates a VPC Subnet for the Master Template. Can use the Default Subnet. Default is `192.172.1.0/24`.
+* `SubnetCidr2`: Creates a VPC Subnet for the Master Template. Can use the Default Subnet. Default is `192.172.2.0/24`.
 
 ### ECS Configuration
 
-* `Cluster Size` - Specifies how many clusters the template should implement.
-
-* `Instance Type` - Specifies the EC2 Instance Type the Template will create. The EC2 Instances vary in propose power, and prices. 
-
-* `KeyName` - Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
+* `Cluster Size`: Specifies how many clusters the template should implement.
+* `Instance Type`: Specifies the EC2 Instance Type the Template will create. The EC2 Instances vary in propose power, and prices. 
+* `KeyName`: Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
+* `ImageId`: An SSM parameter. We recommend not changing this from the default value.
 
 ### Environment Variables
 
@@ -70,4 +64,4 @@ The user is able to specify and implement their own Environment Variables into t
 
 ### Other parameters
 
-* `Github Token` - 
+* `Github Token`: Used to add webhooks for your GitHub repositories. 
