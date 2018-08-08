@@ -47,20 +47,22 @@ Assuming your parameters are valid, the stack should now be launching.
 
 ### Network Configuration
 
-* `VpcCidr`: Creates a VPC for the Master Template. Can use the Default VPC. Default is `192.172.0.0/16`.
-* `SubnetCidr1`: Creates a VPC Subnet for the Master Template. Can use the Default Subnet. Default is `192.172.1.0/24`.
-* `SubnetCidr2`: Creates a VPC Subnet for the Master Template. Can use the Default Subnet. Default is `192.172.2.0/24`.
+* `VpcCidr`: Specify the CIDR to use for the VPC that will be created. The default value is `192.172.0.0/16`.
+* `SubnetCidr1`: Specify the CIDR to use for one of the subnets that will be created. It cannot be the same value as `SubnetCidr2`. The default value is `192.172.1.0/24`.
+* `SubnetCidr2`: Specify the CIDR to use for one of the subnets that will be created. It cannot be the same value as `SubnetCidr1`. The default value is `192.172.2.0/24`.
 
 ### ECS Configuration
 
-* `Cluster Size`: Specifies how many clusters the template should implement.
-* `Instance Type`: Specifies the EC2 Instance Type the Template will create. The EC2 Instances vary in propose power, and prices. 
+* `Cluster Size`: Specify how many ECS hosts the cluster will consist of.
+* `Instance Type`: Specify the EC2 Instance Type to use for ECS hosts. The type you should use will depend on the requirements of your services.
 * `KeyName`: Specifies the EC2 Keypair Name created for the EC2 instances to SSH into.
 * `ImageId`: An SSM parameter. We recommend not changing this from the default value.
 
+\* Note that there must be sufficient vCPU and memory between all ECS hosts in the cluster to run your services. If there is not enough resources, the stack will successfully create, but the services will fail to launch properly.
+
 ### Environment Variables
 
-The user is able to specify and implement their own Environment Variables into the template.
+If there are environment variables containing sensitive data, you can have them added as template parameters that you specify the values for at stack creation time. See [environment variables](https://github.com/revaturelabs/sierra/wiki/Microservice:-Sierrafile-reference#environment) in the Sierrafile reference for more information.
 
 ### Other parameters
 
