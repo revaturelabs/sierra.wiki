@@ -48,8 +48,8 @@ This is a list of strings, where each string is a key from the top-level `enviro
       "memory": 512
     },
     "pipeline": {
-      "user": "goeppes",
-      "branch": "master"
+      "user": "revaturelabs",
+      "branch": "development"
     },
     "environment": [
       "CALIBER_CONFIG_SERVER_URL",
@@ -63,7 +63,7 @@ This is a list of strings, where each string is a key from the top-level `enviro
         "port": 8888
       },
       "pipeline": {
-        "repo": "revaturelabs/caliber-config"
+        "repo": "caliber-config"
       },
       "environment": [
         "CALIBER_CONFIG_GIT_URI",
@@ -77,7 +77,7 @@ This is a list of strings, where each string is a key from the top-level `enviro
         "port": 8761
       },
       "pipeline": {
-        "repo": "revaturelabs/caliber-eureka"
+        "repo": "caliber-eureka"
       },
       "environment": [
         "CALIBER_CONFIG_SERVER_URL"
@@ -89,7 +89,7 @@ This is a list of strings, where each string is a key from the top-level `enviro
         "port": 9999
       },
       "pipeline": {
-        "repo": "revaturelabs/caliber-zuul"
+        "repo": "caliber-zuul"
       }
     },
     "CaliberTrainingService": {
@@ -98,7 +98,7 @@ This is a list of strings, where each string is a key from the top-level `enviro
         "port": 9898
       },
       "pipeline": {
-        "repo": "revaturelabs/caliber-training-service"
+        "repo": "caliber-training-service"
       }
     },
     "CaliberDocumentService": {
@@ -107,7 +107,7 @@ This is a list of strings, where each string is a key from the top-level `enviro
         "port": 9000
       },
       "pipeline": {
-        "repo": "revaturelabs/caliber-document-service"
+        "repo": "caliber-document-service"
       }
     }
   }
