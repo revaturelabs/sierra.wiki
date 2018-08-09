@@ -6,9 +6,15 @@ This file describes the structure of a Sierrafile.
 
 ## environment
 
+The `environment` section is used to specify environment variables that are used by your services. Environment variables are specified as key-value pairs. There are three types:
+
+1. Normal - Any environment variable where the value is a string is a normal environment variable.
+2. Sensitive - Any environment variable where the value is `null` is a sensitive environment variable. These are ideal for environment variables that contain passwords. These will be added as parameters to the template so that they may be specified at stack creation time.
+3. Endpoint - Any environment variable where the value contains the string `{ENDPOINT}` is an endpoint environment variable. The actual environment variable that will be used will replace `{ENDPOINT}` with the DNS name of the load balancer that routes traffic to all of the containers.
+
 ## default
 
-The `default` section is used to specify defaults for all services.
+The `default` section is used to specify defaults for all services. See the [services](#services) section for more details on what properties can be specified.
 
 ## services
 
