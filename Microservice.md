@@ -4,3 +4,5 @@ A Microservice Architecture is a service oriented Architecture comprised of many
 The Microservices Architecture uses a Python Script that creates a Master Template which creates all the services we need. Microservices utilizes ECS to create containers to Deploy. ECS has Clusters which holds the EC2 Container Instances. Within these instances, which is also the Host, we have the services. These services hold the Task for the services and finally within the Task we have the containers. The ELB is connected to all the containers that's within the task.
 
 After the architecture is build all you have to do is push a change and it will continuously integrate.
+
+[[https://github.com/revaturelabs/sierra/blob/development/v1/docs/MicroServices2.png|alt=sierra-micro]]
