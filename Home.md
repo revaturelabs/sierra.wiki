@@ -22,4 +22,7 @@ Sierra is a CloudFormation based project to deploy Java applications and support
 
 [Pricing](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Pricing)
 
+## Changes (WIP)
+
+(Place any changes here)
 
