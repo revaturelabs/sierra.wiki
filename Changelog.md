@@ -1,20 +1,18 @@
 ## v2
 
-•	Added a Root template to modularize project templates and objectives
+•	Changed the Root template to modularize Network, Jenkins, Database, and CloudWatch features.
 
 •	Employed a DevOps Pipeline using Jenkins instead of AWS CodePipeline.
 
-•	Jenkins template configured automatically with Groovy scripts and CLI configurate.
+•	Jenkins template configured automatically with Groovy scripts and CLI scripts.
 
-•	CloudWatch formation templates sets up monitoring on EC2 instances with a dashboard.
+•	CloudWatch template sets up monitoring on EC2 instances and RDS with a dashboard and widgets.
 
-•	Autoscaling and Elastic Load Balance implemented through CloudFormation templates.
+•	Added the ability to build other projects such as .NET and Node.js in Pipelines with the use of AMI's (meaning not automated yet).
 
-•	Added the ability to build other projects such as .NET and Node.js in Pipelines.
+•	Webhooks path is outputted to make updates for the project in an S3.
 
-•	Webhooks configured to make updates for the project’s CloudFormation in an S3.
-
-•	Included the ability to configure with existing VPC Networks.
+•	Included the ability to configure with an existing VPC that has existing private and public subnets.
 
 •	Provisioned CloudWatch alarms monitoring metrics in EC2s, RDS, and ELB
 
