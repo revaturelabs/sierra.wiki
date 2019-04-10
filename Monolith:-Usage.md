@@ -1,5 +1,5 @@
 **Create S3 Bucket which contains:**
-testJenkins.yml 
+* testJenkins.yml 
 network.yml
 testCloudwatch.yml
 testRoot.yml
