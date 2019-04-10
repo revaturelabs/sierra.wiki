@@ -8,7 +8,7 @@ In order for Sierra's CloudFormation templates to successfully build, necessary 
 ```testRoot.yml```
 ```Project2Auto.xml``` 
 
-## `pom.xml` (Maven)
+## `Project2Auto.xml` (Maven)
 
 ## SSM Parameter Store (Optional)
 
