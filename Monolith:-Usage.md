@@ -12,3 +12,16 @@ In order to use the generated template, you will need permissions to use CloudFo
 Assuming your parameters are valid, the stack should now be launching.
 
 ## Template Parameters
+
+```AutoscalingAvailZone```<br/> 
+```CustomPrivateSubnet```<br/>
+```CustomPublicSubnet```<br/>
+```CustomVPC```<br/>
+```Environment```**<br/>
+```ExistingDBInstanceName```<br/>
+```FileName```<br/>
+```JDKVersion```**<br/>
+```KeyPair```**<br/>
+```ResourceBucket```**<br/>
+```SSHLocation```<br/>
+```SSMParameter```<br/>
