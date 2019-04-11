@@ -1,7 +1,7 @@
 # Overview of the AWS Services used
 
 **Elastic Beanstalk**: AWS Elastic Beanstalk is an easy-to-use service for deploying and scaling web applications and services. You can simply upload your code and Elastic Beanstalk automatically handles the deployment, from capacity provisioning, load balancing, auto-scaling to application health monitoring.
-  * Implementation and configurations were
+  * Implementation and configurations were finished, but deployment was not functioning.
 
 **Elastic Compute Cloud**: is a web service that provides secure, resizable compute capacity in the cloud. It is designed to make web-scale cloud computing easier for developers.
   * The Tomcat server on which the java applications is configured on an EC2 instance. The type of the instance depends on the application that uses it.
