@@ -25,7 +25,7 @@ For the OJDBC you will need to modify the block referencing it to work with the 
 ![Example](https://user-images.githubusercontent.com/22106796/55966140-dce4ed00-5c45-11e9-8432-49bdfb8e9b4d.png)
 
 ## Github (Optional)
-If you are using an OJDBC jar file for your project make sure that the OJDBC jar is in your Github next to your pom.xml
+If you are using an OJDBC jar file for your project make sure that the OJDBC jar is in your Github next to your ```pom.xml```
 
 ## RDS (Optional)
 If your project has an RDS make sure that you have an environment variable to connect to your database.
