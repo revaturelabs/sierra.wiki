@@ -14,7 +14,7 @@ Assuming your parameters are valid, the stack should now be launching.
 ## Template Parameters
 
 The parameters with an `*` are required.
-Leave AutoscalingAvailZone, CustomPrivateSubnet, CustomPublicSubnet, and CustomVPC blank if you want a VPC created for you.
+Leave `AutoscalingAvailZone`, `CustomPrivateSubnet`, `CustomPublicSubnet`, and `CustomVPC` blank if you want a VPC created for you.
 * `AutoscalingAvailZone`: Availability Zone of the Private Subnet. <br/>
 * `CustomPrivateSubnet`: Subnet to place Tomcat Servers in (doesn't have to be private just recommended). <br/>
 * `CustomPublicSubnet`: Public Subnet for the ELB. <br/>
