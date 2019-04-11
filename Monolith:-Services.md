@@ -23,3 +23,6 @@
 
 **SSM Parameter Store**: provides secure, hierarchical storage for configuration data management and secrets management. You can store data such as passwords, database strings, and license codes as parameter values. 
   * SSM stores sensitive environment variables that applications need to function. 
+
+**Elastic File System**: a file system that any number of EC2 instances can mount at the same time, and your instances can be in multiple Availability Zones in a region. Any file that is stored in the Elastic File System is visible to all EC2 instances that have the file system mounted.
+  * Used to deploy what is built by the Jenkins to the Tomcat server
