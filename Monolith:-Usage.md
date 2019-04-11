@@ -14,16 +14,16 @@ Assuming your parameters are valid, the stack should now be launching.
 ## Template Parameters
 
 The bolded parameters are required.
-
-```AutoscalingAvailZone```<br/> 
-```CustomPrivateSubnet```<br/>
-```CustomPublicSubnet```<br/>
-```CustomVPC```<br/>
-```Environment```**<br/>
-```ExistingDBInstanceName```<br/>
-```FileName```<br/>
-```JDKVersion```**<br/>
-```KeyPair```**<br/>
-```ResourceBucket```**<br/>
-```SSHLocation```<br/>
-```SSMParameter```<br/>
+Leave AutoscalingAvailZone, CustomPrivateSubnet, CustomPublicSubnet, and CustomVPC blank if you want a VPC created for you
+```AutoscalingAvailZone```<br/> - Availability Zone of the Private Subnet
+```CustomPrivateSubnet```<br/> - Subnet to place Tomcat Servers in (doesn't have to be private just recommended)
+```CustomPublicSubnet```<br/> - Public Subnet for the ELB
+```CustomVPC```<br/> - Name of your VPC that has the above subnets
+```Environment```**<br/> - Choose Prod environment, dev was for testing and doesn't work with CloudWatch template
+```ExistingDBInstanceName```<br/> - DB identifier of you database
+```FileName```<br/> - Name of a file that contains Environment Variables that is stored in the S3 bucket
+```JDKVersion```**<br/> - Name of the jdk you provide in the S3 Resource Bucket
+```KeyPair```**<br/> - Key needed to ssh into EC2s, if you have a custom VPC with a Bastion then provide the key for the bastion and it will be used for the Tomcat Server and Jenkins Server as well
+```ResourceBucket```**<br/> - Name of the S3 bucket containing templates, JDK, Project2Auto.xml, and optionally variables file
+```SSHLocation```<br/> - IP address and cidr to specify range of ip addresses to ssh from, defaults to 0.0.0.0/0, if you want it to be just from your IP address then enter your IP/32
+```SSMParameter```<br/> - Name of the Parameter setup in Systems Manager Parameter Store
