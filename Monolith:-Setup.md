@@ -21,7 +21,7 @@ For the OJDBC you will need to modify the block referencing it to work with the 
 ## SSM Parameter Store (Optional)
 1. Go to AWS Systems Manager and navigate to the Parameter Store tab.
 2. Click create parameter and for type choose StringList
-3. Enter the environment variables you need for your project in the format <KEY>='<Value>',<KEY>='<Value>',...
+3. Enter the environment variables you need for your project in the format KEY='Value',KEY='Value',...
 ![Example](https://gyazo.com/a516d63f1aa5917c2b2e27ec4390a3fa)
 
 ## Github (Optional)
