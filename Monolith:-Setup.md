@@ -1,7 +1,7 @@
 # Setup and Requirements
 In order for Sierra's CloudFormation templates to successfully build, necessary files must be stored and configured in S3 bucket. Additional steps such as environmental variables and dependencies should be configured to ensure your application builds properly through our templates. 
 
-## S3 Bucket Setup
+## S3 Bucket Setup (Required)
 
 1. Go to S3 and click "Create Bucket"
 2. Under "Public Access Settings" make sure you uncheck these policies:
@@ -15,7 +15,7 @@ In order for Sierra's CloudFormation templates to successfully build, necessary 
 4. Environment Variables File (optional) - If you want to add environment variables to the Tomcat Server you can either add a file here that contains the environment variables, setup a Parameter in Systems Manager Parameter Store (guide below), or do both. If you want to have a file in the S3 bucket here is an example.
 ![FileExample](https://user-images.githubusercontent.com/22106796/55969018-179d5400-5c4b-11e9-92dd-0cb086dacbe2.png)
 
-## `Project2Auto.xml` (Maven)
+## `Project2Auto.xml` (Required) (Maven)
 In the ```Project2Auto.xml```file you will need to change the GitHub URL to the repository you wish to use.<br/><br/>
 For the OJDBC you will need to modify the block referencing it to work with the OJDBC version you are using.<br/><br/>If you are not using OJDBC delete the block.
 ![xml edits](https://user-images.githubusercontent.com/47306319/55909268-8924c600-5ba9-11e9-80ac-f38db1ba6339.png)
