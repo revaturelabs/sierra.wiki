@@ -22,7 +22,7 @@ For the OJDBC you will need to modify the block referencing it to work with the 
 1. Go to AWS Systems Manager and navigate to the Parameter Store tab.
 2. Click create parameter and for type choose StringList
 3. Enter the environment variables you need for your project in the format KEY='Value',KEY='Value',...
-![Example](https://gyazo.com/a516d63f1aa5917c2b2e27ec4390a3fa)
+![Example](https://user-images.githubusercontent.com/22106796/55966140-dce4ed00-5c45-11e9-8432-49bdfb8e9b4d.png)
 
 ## Github (Optional)
 If you are using an OJDBC jar file for your project make sure that the OJDBC jar is in your Github next to your pom.xml
