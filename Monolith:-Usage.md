@@ -13,6 +13,8 @@ Assuming your parameters are valid, the stack should now be launching.
 
 ## Template Parameters
 
+The bolded Parameters are required.
+
 ```AutoscalingAvailZone```<br/> 
 ```CustomPrivateSubnet```<br/>
 ```CustomPublicSubnet```<br/>
