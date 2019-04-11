@@ -1,6 +1,6 @@
 ## Launching the CloudFormation template
 
-In order to use the generated template, you will need permissions to use CloudFormation on an AWS account.
+In order to use the templates, you will need permissions to use CloudFormation on an AWS account.
 
 1. [Go to CloudFormation in the AWS Management Console.](https://console.aws.amazon.com/cloudformation/home#/stacks)
 2. Select "Create Stack".
