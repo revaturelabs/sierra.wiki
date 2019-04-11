@@ -20,3 +20,6 @@
 
 **CloudFormation**: provides a common language for you to describe and provision all the infrastructure resources in your cloud environment. CloudFormation allows you to use a simple text file to model and provision, in an automated and secure manner, all the resources needed for your applications across all regions and accounts. This file serves as the single source of truth for your cloud environment. 
   * Using CloudFormation, provisioned templates for each component necessary for the architecture to work. Templates for network, RDS, EC2 instance, and CodePipeline were created to make the infrastructure modular. A master template references all the remaining templates and the Monolithic Architecture is created.
+
+**SSM Parameter Store**: provides secure, hierarchical storage for configuration data management and secrets management. You can store data such as passwords, database strings, and license codes as parameter values. 
+  * SSM stores sensitive environment variables that applications need to function. 
