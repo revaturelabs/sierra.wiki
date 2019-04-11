@@ -25,5 +25,5 @@ Leave `AutoscalingAvailZone`, `CustomPrivateSubnet`, `CustomPublicSubnet`, and `
 * `JDKVersion`*: Name of the jdk you provide in the S3 Resource Bucket. <br/>
 * `KeyPair`*: Key needed to ssh into EC2s, if you have a custom VPC with a Bastion then provide the key for the bastion and it will be used for the Tomcat Server and Jenkins Server as well. <br/>
 * `ResourceBucket`*: Name of the S3 bucket containing templates, JDK, Project2Auto.xml, and optionally variables file. <br/>
-* `SSHLocation`: IP address and cidr to specify range of ip addresses to ssh from, defaults to `0.0.0.0/0`, if you want it to be just from your IP address then enter your IP/32. <br/>
+* `SSHLocation`: IP address and cidr to specify range of ip addresses to SSH from, the default is `0.0.0.0/0`, if you want it to be just from your IP address then enter your IP/32. <br/>
 * `SSMParameter`: Name of the Parameter setup in Systems Manager Parameter Store. <br/>
