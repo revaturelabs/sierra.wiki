@@ -15,15 +15,15 @@ Assuming your parameters are valid, the stack should now be launching.
 
 The bolded parameters are required.
 Leave AutoscalingAvailZone, CustomPrivateSubnet, CustomPublicSubnet, and CustomVPC blank if you want a VPC created for you
-```AutoscalingAvailZone```<br/> - Availability Zone of the Private Subnet <br/>
-```CustomPrivateSubnet```<br/> - Subnet to place Tomcat Servers in (doesn't have to be private just recommended) <br/>
-```CustomPublicSubnet```<br/> - Public Subnet for the ELB <br/>
-```CustomVPC```<br/> - Name of your VPC that has the above subnets <br/>
-```Environment```**<br/> - Choose Prod environment, dev was for testing and doesn't work with CloudWatch template <br/>
-```ExistingDBInstanceName```<br/> - DB identifier of you database <br/>
-```FileName```<br/> - Name of a file that contains Environment Variables that is stored in the S3 bucket <br/>
-```JDKVersion```**<br/> - Name of the jdk you provide in the S3 Resource Bucket <br/>
-```KeyPair```**<br/> - Key needed to ssh into EC2s, if you have a custom VPC with a Bastion then provide the key for the bastion and it will be used for the Tomcat Server and Jenkins Server as well <br/>
-```ResourceBucket```**<br/> - Name of the S3 bucket containing templates, JDK, Project2Auto.xml, and optionally variables file <br/>
-```SSHLocation```<br/> - IP address and cidr to specify range of ip addresses to ssh from, defaults to 0.0.0.0/0, if you want it to be just from your IP address then enter your IP/32 <br/>
-```SSMParameter```<br/> - Name of the Parameter setup in Systems Manager Parameter Store <br/>
+* `AutoscalingAvailZone`: Availability Zone of the Private Subnet <br/>
+* `CustomPrivateSubnet`: Subnet to place Tomcat Servers in (doesn't have to be private just recommended) <br/>
+* `CustomPublicSubnet`: Public Subnet for the ELB <br/>
+* `CustomVPC`: Name of your VPC that has the above subnets <br/>
+* `Environment`**: Choose Prod environment, dev was for testing and doesn't work with CloudWatch template <br/>
+* `ExistingDBInstanceName`: DB identifier of you database <br/>
+* `FileName`: Name of a file that contains Environment Variables that is stored in the S3 bucket <br/>
+* `JDKVersion`**": Name of the jdk you provide in the S3 Resource Bucket <br/>
+* `KeyPair`**: Key needed to ssh into EC2s, if you have a custom VPC with a Bastion then provide the key for the bastion and it will be used for the Tomcat Server and Jenkins Server as well <br/>
+* `ResourceBucket`**: Name of the S3 bucket containing templates, JDK, Project2Auto.xml, and optionally variables file <br/>
+* `SSHLocation`: IP address and cidr to specify range of ip addresses to ssh from, defaults to 0.0.0.0/0, if you want it to be just from your IP address then enter your IP/32 <br/>
+* `SSMParameter`: Name of the Parameter setup in Systems Manager Parameter Store <br/>
