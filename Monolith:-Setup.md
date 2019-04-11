@@ -12,6 +12,8 @@ In order for Sierra's CloudFormation templates to successfully build, necessary 
 ```testCloudwatch.yml```<br/>
 ```testRoot.yml```<br/>
 ```Project2Auto.xml```<br/><br/>You will also need the JDK rpm file that is needed for your java application.<br/><br/>Before uploading these files to the S3 Bucket, make sure to check that the ```Project2Auto.xml``` is properly configured for your application (check the ```Project2Auto.xml``` section for more information)
+4. Environment Variables File (optional) - If you want to add environment variables to the Tomcat Server you can either add a file here that contains the environment variables, setup a Parameter in Systems Manager Parameter Store (guide below), or do both. If you want to have a file in the S3 bucket here is an example.
+![FileExample](https://user-images.githubusercontent.com/22106796/55969018-179d5400-5c4b-11e9-92dd-0cb086dacbe2.png)
 
 ## `Project2Auto.xml` (Maven)
 In the ```Project2Auto.xml```file you will need to change the GitHub URL to the repository you wish to use.<br/><br/>
