@@ -1,16 +1,6 @@
 # Overview of the AWS Services used
 
-**CodePipeline**: AWS CodePipeline is a continuous integration and continuous delivery service for fast and reliable application and infrastructure updates.
-  * We opted for CodePipeline because it works seamlessly with CodeBuild and CodeDeploy to ensure continuous delivery and deployment. 
-
-**CodeBuild**: AWS CodeBuild is a fully managed build service that compiles source code, runs tests, and produces software packages that are ready to deploy.
-  * CodeBuild easily integrates CodePipeline for builds even though the option to automate the process with Jenkins is available and has to be configured manually.
-
-**CodeDeploy**: AWS CodeDeploy is a service that automates software deployments. It easier for you to rapidly release new features, helps you avoid downtime during application deployment, and handles the complexity of updating your applications. 
-  * CodeDeploy is a part of CodePipeline so automating deployments to production is important. New validated and verified features of an application are easily deployed with Elastic Beanstalk
-
 **Elastic Beanstalk**: AWS Elastic Beanstalk is an easy-to-use service for deploying and scaling web applications and services. You can simply upload your code and Elastic Beanstalk automatically handles the deployment, from capacity provisioning, load balancing, auto-scaling to application health monitoring.
-  * From CodePipeline the applications are deployed with Elastic Beanstalk without any additional configurations and scalability is also ensured depending on the application.
 
 **Elastic Compute Cloud**: is a web service that provides secure, resizable compute capacity in the cloud. It is designed to make web-scale cloud computing easier for developers.
   * The Tomcat server on which the java applications is configured on an EC2 instance. The type of the instance depends on the application that uses it.
