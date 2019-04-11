@@ -21,6 +21,7 @@ For the OJDBC you will need to modify the block referencing it to work with the 
 ![xml edits](https://user-images.githubusercontent.com/47306319/55909268-8924c600-5ba9-11e9-80ac-f38db1ba6339.png)
 
 ## SSM Parameter Store (Optional)
+If you want environment variables that are stored securely use this. Recommended for RDS connection, usernames, and passwords.
 1. Go to AWS Systems Manager and navigate to the Parameter Store tab.
 2. Click create parameter and for type choose StringList
 3. Enter the environment variables you need for your project in the format KEY='Value',KEY='Value',...
