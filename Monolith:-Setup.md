@@ -11,7 +11,7 @@ In order for Sierra's CloudFormation templates to successfully build, necessary 
 ```network.yml```<br/>
 ```testCloudwatch.yml```<br/>
 ```testRoot.yml```<br/>
-```Project2Auto.xml```<br/><br/>You will also need the JDK rpm file that is needed for your java application.<br/><br/>Upload these files to the S3 Bucket.
+```Project2Auto.xml```<br/><br/>You will also need the JDK rpm file that is needed for your java application.<br/><br/>Before uploading these files to the S3 Bucket, make sure to check that the ```Project2Auto.xml``` is properly configured for your application (check the ```Project2Auto.xml``` section for more information)
 
 ## `Project2Auto.xml` (Maven)
 In the ```Project2Auto.xml```file you will need to change the GitHub URL to the repository you wish to use.<br/><br/>
