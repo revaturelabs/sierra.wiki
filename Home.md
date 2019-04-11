@@ -16,6 +16,8 @@ Sierra is a CloudFormation based project to deploy Java applications and support
 ## Monolith 
 [Architecture](https://github.com/revaturelabs/sierra/wiki/Monolith)
 
+[Set up](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Setup)
+
 [User Guide](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Usage)
 
 [Services](https://github.com/revaturelabs/sierra/wiki/Monolith%3A-Services)
